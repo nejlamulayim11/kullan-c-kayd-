@@ -1,0 +1,66 @@
+#include <iostream>
+#include <string>
+#include <regex>
+
+struct User {
+    std::string username;
+    std::string email;
+    int age;
+};
+bool isValidEmail(const std::string& email) {
+    const std::regex pattern(R"((\w+)(\.|\w)*@(\w+)(\.\w+)+)");
+    return std::regex_match(email, pattern);
+}
+bool isValidAge(int age) {
+    return (age >= 13 && age <= 120);  
+}
+
+User getUserInput() {
+    User user;
+    std::cout << "Kullanici adi girin: ";
+    std::getline(std::cin, user.username);
+
+    do {
+        std::cout << "Email girin: ";
+        std::getline(std::cin, user.email);
+        if (!isValidEmail(user.email)) {
+            std::cout << "Gecersiz email formatı. Lutfen tekrar deneyin.\n";
+        }
+    } while (!isValidEmail(user.email));
+
+    do {
+        std::cout << "Yasinizi girin (13-120): ";
+        std::string ageInput;
+        std::getline(std::cin, ageInput);
+        try {
+            user.age = std::stoi(ageInput);
+            if (!isValidAge(user.age)) {
+                std::cout << "Gecersiz yas araligi.\n";
+            }
+        } catch (...) {
+            std::cout << "Lutfen sayi girin.\n";
+            user.age = -1; 
+        }
+    } while (!isValidAge(user.age));
+
+    return user;
+}
+
+void printUserInfo(const User& user) {
+    std::cout << "\n=== Kullanici Bilgileri ===\n";
+    std::cout << "Kullanici adi: " << user.username << "\n";
+    std::cout << "Email: " << user.email << "\n";
+    std::cout << "Yas: " << user.age << "\n";
+    std::cout << "===========================\n";
+}
+int main() {
+    std::cout << "Kullanici kayit programina hos geldiniz!\n\n";
+
+    User newUser = getUserInput();
+
+    printUserInfo(newUser);
+
+    std::cout << "Kayit islemi basariyla tamamlandi.\n";
+
+    return 0;
+}
